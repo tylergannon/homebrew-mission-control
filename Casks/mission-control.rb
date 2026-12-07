@@ -1,6 +1,6 @@
 cask "mission-control" do
-  version "0.1.2"
-  sha256 "fc293df98a9d29d641e384055f2933ac41d93db9db32e917ce639dc9dd545ac6"
+  version "0.1.3"
+  sha256 "aad3d1057482158822e5a1abb4f60d15c5e97bbc7eb6e10493d393228969b3a0"
 
   url "https://github.com/tylergannon/homebrew-mission-control/releases/download/v#{version}/Mission-Control-#{version}-macos-arm64.dmg"
   name "Mission Control"
