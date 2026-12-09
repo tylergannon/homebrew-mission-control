@@ -1,0 +1,38 @@
+name: Publish
+run-name: Publish ${{ github.ref_name }}
+on:
+  push:
+    branches: ['release-candidates/v*']
+    # Deletion of a completed candidate needs no follow-up job.
+
+permissions:
+  contents: write
+
+concurrency:
+  group: homebrew-release
+  cancel-in-progress: false
+  queue: max
+
+jobs:
+  publish:
+    if: github.event.deleted == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - name: Read the triggering candidate
+        env:
+          CANDIDATE_SHA: ${{ github.sha }}
+        run: |
+          git fetch --depth=1 origin "$CANDIDATE_SHA"
+          git restore --source=FETCH_HEAD -- candidate/
+      - name: Publish the DMG and update the cask
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: scripts/publish.sh "$GITHUB_REF_NAME"
+      - name: Retire the published candidate
+        env:
+          CANDIDATE_SHA: ${{ github.sha }}
+        run: git push --force-with-lease="$GITHUB_REF:$CANDIDATE_SHA" origin ":$GITHUB_REF"
