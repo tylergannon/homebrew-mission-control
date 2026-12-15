@@ -1,6 +1,6 @@
 cask "mission-control" do
-  version "0.1.6"
-  sha256 "1ae00f9aa516aadb86f896b94c0f7b2b7bebf6efb6408503c199e13a4340aa41"
+  version "0.1.9"
+  sha256 "60744e4779585602b338bc4f25adc7b6e0cf3a03867942b39b4bfd211005cd41"
 
   url "https://github.com/tylergannon/homebrew-mission-control/releases/download/v#{version}/Mission-Control-#{version}-macos-arm64.dmg"
   name "Mission Control"
@@ -11,5 +11,5 @@ cask "mission-control" do
   depends_on macos: :sonoma
 
   app "Mission Control.app"
-  binary "#{appdir}/Mission Control.app/Contents/MacOS/mission-control"
+  binary "#{appdir}/Mission Control.app/Contents/MacOS/mctl"
 end
